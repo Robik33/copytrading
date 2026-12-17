@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acceso Copytrading VT</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Guía paso a paso para abrir tu cuenta en VT Markets y activar el copytrading con nuestro bot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: banda negra de cabecera → raíl vertical de pasos con capturas de móvil → cierre con contacto. Look oscuro único, deliberado. */
+:root{
+  --ink:#0b0b0d;          /* fondo */
+  --panel:#151518;        /* superficies */
+  --panel-2:#1d1d21;
+  --line:#2c2c31;
+  --grey:#9a9aa3;         /* texto secundario */
+  --white:#f6f6f7;
+  --red:#e10f1f;          /* acento */
+  --red-deep:#9e0a16;
+  --red-soft:rgba(225,15,31,.12);
+  --f-display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--ink);color:var(--white);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* Barra */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.brand{font-family:var(--f-display);font-weight:800;font-stretch:115%;letter-spacing:.02em;text-transform:uppercase;font-size:15px;display:flex;align-items:center;gap:10px}
+.brand i{width:10px;height:10px;background:var(--red);display:inline-block;transform:rotate(45deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-body);font-weight:700;font-size:15px;text-decoration:none;border-radius:4px;padding:13px 22px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:#f21a2b}
+.btn-ghost{border-color:var(--line);color:var(--white);background:transparent}
+.btn-ghost:hover{border-color:var(--grey)}
+.btn-sm{padding:9px 14px;font-size:14px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero::after{content:"";position:absolute;right:-12%;top:-40%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(225,15,31,.28),transparent);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-block:64px 56px;display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:end}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+h1{font-family:var(--f-display);font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:.92;font-size:clamp(44px,8vw,92px);margin:18px 0 20px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--red)}
+.lead{color:#c9c9cf;font-size:18px;max-width:52ch;margin:0 0 28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.ticket{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;min-width:0}
+.ticket h3{margin:0 0 14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:500}
+.ticket dl{margin:0;display:grid;gap:0}
+.ticket .row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.ticket .row:first-child{border-top:0}
+.ticket dt{color:var(--grey);font-size:14px}
+.ticket dd{margin:0;font-family:var(--f-mono);font-weight:700;font-size:14px;text-align:right}
+.ticket dd.hl{color:var(--red)}
+.seats{margin-top:16px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--grey)}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(225,15,31,.6);animation:p 1.8s infinite}
+@keyframes p{70%{box-shadow:0 0 0 9px rgba(225,15,31,0)}100%{box-shadow:0 0 0 0 rgba(225,15,31,0)}}
+
+/* Pasos */
+section{padding-block:72px}
+h2{font-family:var(--f-display);font-weight:900;font-stretch:85%;text-transform:uppercase;font-size:clamp(30px,5vw,48px);line-height:1;margin:12px 0 14px;text-wrap:balance}
+.sub{color:var(--grey);max-width:60ch;margin:0}
+.steps{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:72px 1fr;gap:24px;position:relative;padding-bottom:56px}
+.step::before{content:"";position:absolute;left:35px;top:72px;bottom:0;width:2px;background:linear-gradient(var(--line),var(--line))}
+.step:last-child{padding-bottom:0}
+.step:last-child::before{display:none}
+.num{width:72px;height:72px;border:2px solid var(--red);display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-stretch:75%;font-size:34px;color:var(--white);background:var(--ink);position:relative;z-index:1}
+.step.final .num{background:var(--red)}
+.body{min-width:0;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start}
+.body.noshot{grid-template-columns:1fr}
+.body h3{font-family:var(--f-display);font-weight:800;font-stretch:95%;font-size:26px;line-height:1.15;margin:14px 0 10px;text-wrap:balance}
+.body p{margin:0 0 14px;color:#cfcfd4;max-width:60ch}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--red-soft);border-left:3px solid var(--red);padding:12px 14px;font-size:14px;color:#e8e8eb;margin:16px 0 0;max-width:60ch}
+.note b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{font-family:var(--f-mono);font-size:13px;font-weight:700;padding:8px 12px;border:1px solid var(--line);background:var(--panel);border-radius:3px}
+.chip.on{border-color:var(--red);color:#fff;background:var(--red-soft)}
+.path{font-family:var(--f-mono);font-size:13px;color:var(--grey);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 14px}
+.path span{color:var(--white);background:var(--panel-2);border:1px solid var(--line);padding:4px 8px;border-radius:3px}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.list li{display:flex;gap:10px;color:#d6d6da}
+.list li::before{content:"";flex:none;width:6px;height:6px;background:var(--red);margin-top:10px;transform:rotate(45deg)}
+
+.shots{display:flex;gap:14px}
+.phone{width:190px;max-width:100%;background:#000;border:1px solid #33333a;border-radius:22px;padding:6px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8)}
+.phone img{display:block;width:100%;border-radius:16px;cursor:zoom-in}
+.phone figcaption{font-size:12px;color:var(--grey);text-align:center;padding:8px 4px 4px;font-family:var(--f-mono)}
+
+/* Copiar enlace */
+.linkbox{display:flex;gap:8px;align-items:stretch;margin:16px 0 0;max-width:560px}
+.linkbox code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-family:var(--f-mono);font-size:13px;background:var(--panel);border:1px solid var(--line);padding:11px 12px;border-radius:4px;color:#e6e6ea;user-select:all}
+
+/* Cierre */
+.close{background:var(--white);color:var(--ink)}
+.close .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.close h2{color:var(--ink)}
+.close .sub{color:#4b4b52}
+.wa{background:var(--ink);color:var(--white);border-radius:6px;padding:26px;display:grid;gap:14px}
+.wa .lbl{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.wa .tel{font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:30px;letter-spacing:.01em;user-select:all;font-variant-numeric:tabular-nums}
+.wa .btns{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Riesgo */
+.risk{padding-block:40px;border-top:1px solid var(--line)}
+.risk p{font-size:13px;color:var(--grey);max-width:90ch;margin:0 0 10px}
+.risk strong{color:#cfcfd4}
+
+/* Visor de imagen */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.9);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+.lb img{max-height:92vh;max-width:100%;border-radius:12px}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--white);color:var(--ink);font-weight:700;font-size:14px;padding:10px 16px;border-radius:4px;z-index:60}
+
+@media (max-width:860px){
+  .hero .wrap,.close .wrap{grid-template-columns:1fr}
+  .body{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .step{grid-template-columns:44px 1fr;gap:14px}
+  .num{width:44px;height:44px;font-size:22px}
+  .step::before{left:21px;top:44px}
+  .body h3{margin-top:6px;font-size:22px}
+  .shots{gap:10px}
+  .phone{width:calc(50% - 5px)}
+  .shots .phone:only-child{width:200px}
+  .bar .btn-sm{padding:8px 12px}
+  .linkbox{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <div class="brand"><i></i>Acceso Copytrading</div>
+    <a class="btn btn-red btn-sm" href="https://vtm.pro/la5-com/global/AnKFd25D" target="_blank" rel="noopener">Crear cuenta</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Plaza reservada · VT Markets</div>
+        <h1>Tu cuenta lista,<br><em>nuestro bot</em> opera</h1>
+        <p class="lead">Abre tu cuenta en VT Markets con nuestro enlace oficial, haz tu depósito y conectamos tu cuenta al copytrading de nuestro bot. Todo el proceso lleva unos minutos.</p>
+        <div class="cta-row">
+          <a class="btn btn-red" href="https://vtm.pro/la5-com/global/AnKFd25D" target="_blank" rel="noopener">Abrir mi cuenta →</a>
+          <a class="btn btn-ghost" href="#pasos">Ver los 5 pasos</a>
+        </div>
+      </div>
+      <aside class="ticket" aria-label="Parámetros de la cuenta">
+        <h3>Parámetros obligatorios</h3>
+        <dl>
+          <div class="row"><dt>Tipo de cuenta</dt><dd class="hl">Standard STP</dd></div>
+          <div class="row"><dt>Apalancamiento</dt><dd>1:500</dd></div>
+          <div class="row"><dt>Plataforma</dt><dd>MT5 o MT4</dd></div>
+          <div class="row"><dt>Depósito mínimo</dt><dd>200 $</dd></div>
+          <div class="row"><dt>Recomendado</dt><dd>500 – 1.000 $</dd></div>
+          <div class="row"><dt>Código de referido</dt><dd>No hace falta</dd></div>
+        </dl>
+        <div class="seats"><span class="pulse"></span>Plazas limitadas</div>
+      </aside>
+    </div>
+  </div>
+
+  <section id="pasos">
+    <div class="wrap">
+      <div class="eyebrow">Paso a paso</div>
+      <h2>Cómo activar tu acceso</h2>
+      <p class="sub">Sigue los pasos en orden. Las capturas son de la app web de VT Markets en el móvil; toca cualquier imagen para verla en grande.</p>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="num">1</div>
+          <div class="body">
+            <div>
+              <h3>Crea tu cuenta desde el enlace oficial</h3>
+              <p>Entra con nuestro enlace y regístrate con tu correo electrónico o tu número de móvil. Elige tu país de residencia y crea una contraseña de 8 a 16 caracteres con al menos una mayúscula.</p>
+              <div class="linkbox">
+                <code id="ref">https://vtm.pro/la5-com/global/AnKFd25D</code>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy="ref">Copiar</button>
+              </div>
+              <p class="note"><span>No hace falta poner código de referido. <b>El bono se aplica automáticamente</b> al registrarte con este enlace.</span></p>
+            </div>
+            <div class="shots">
+              <figure class="phone" style="margin:0"><img src="img/registro.jpg" alt="Formulario Abrir cuenta real de VT Markets con país, móvil y contraseña" loading="lazy"><figcaption>Registro</figcaption></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="num">2</div>
+          <div class="body">
+            <div>
+              <h3>Ve a Cuentas y pulsa «Abrir cuenta»</h3>
+              <p>Una vez dentro, abre el menú y entra en la sección de cuentas para crear tu cuenta de trading.</p>
+              <div class="path"><span>Menú</span>→<span>CUENTAS</span>→<span>+ Abrir Cuenta</span></div>
+            </div>
+            <div class="shots">
+              <figure class="phone" style="margin:0"><img src="img/menu.jpg" alt="Menú de VT Markets con la opción CUENTAS marcada" loading="lazy"><figcaption>Menú → Cuentas</figcaption></figure>
+              <figure class="phone" style="margin:0"><img src="img/abrir.jpg" alt="Pantalla de cuentas con el botón Abrir Cuenta marcado" loading="lazy"><figcaption>+ Abrir Cuenta</figcaption></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="num">3</div>
+          <div class="body">
+            <div>
+              <h3>Configura la cuenta con estos parámetros</h3>
+              <p>Estos valores son necesarios para que el bot pueda copiar las operaciones en tu cuenta. Si eliges otro tipo de cuenta, no podremos conectarla.</p>
+              <div class="chips">
+                <span class="chip on">Cuenta Real</span>
+                <span class="chip on">MetaTrader 5 (o MT4)</span>
+                <span class="chip on">Standard STP</span>
+                <span class="chip on">1:500</span>
+              </div>
+              <p style="margin-top:16px">Elige la divisa de la cuenta, crea la contraseña de la cuenta de trading y pulsa <b>Enviar</b>.</p>
+              <p class="note"><span>No elijas <b>Cent STP</b> ni las versiones <b>Swap-Free</b>. Debe ser <b>Standard STP</b>.</span></p>
+            </div>
+            <div class="shots">
+              <figure class="phone" style="margin:0"><img src="img/config.jpg" alt="Formulario Abrir cuenta con Cuenta Real, MetaTrader 5 y Standard STP seleccionados" loading="lazy"><figcaption>Standard STP · MT5</figcaption></figure>
+            </div>
+          </div>
+        </li>
+
+        <li class="step">
+          <div class="num">4</div>
+          <div class="body noshot">
+            <div>
+              <h3>Haz tu depósito</h3>
+              <p>Desde la sección <b>Fondos</b> deposita en tu nueva cuenta Standard STP.</p>
+              <ul class="list">
+                <li>Mínimo: <b>&nbsp;200 $</b></li>
+                <li>Recomendado: <b>&nbsp;500 $ – 1.000 $</b>, para aprovechar al máximo el bono x2</li>
+              </ul>
+              <p class="note"><span>Guarda el <b>correo de confirmación del depósito</b> que te envía VT Markets. Lo necesitarás en el último paso.</span></p>
+            </div>
+          </div>
+        </li>
+
+        <li class="step final">
+          <div class="num">5</div>
+          <div class="body noshot">
+            <div>
+              <h3>Envíanos tus datos por WhatsApp</h3>
+              <p>Cuando el depósito esté hecho, mándanos la información con la que creaste la cuenta:</p>
+              <ul class="list">
+                <li>Tu nombre y apellidos</li>
+                <li>Captura de pantalla del correo de confirmación del depósito</li>
+              </ul>
+              <p style="margin-top:14px">Con eso conectamos tu cuenta al copytrading de nuestro bot.</p>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="close" id="contacto">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Último paso</div>
+        <h2>¿Depósito hecho? Escríbenos</h2>
+        <p class="sub">Envíanos tu nombre, apellidos y la captura del correo de confirmación. Si te atascas en cualquier paso, escríbenos también y te guiamos.</p>
+      </div>
+      <div class="wa">
+        <div class="lbl">WhatsApp</div>
+        <div class="tel" id="tel">+54 2323 517951</div>
+        <div class="btns">
+          <a class="btn btn-red" href="https://wa.me/542323517951?text=Hola%2C%20ya%20hice%20mi%20dep%C3%B3sito%20en%20VT%20Markets.%20Te%20env%C3%ADo%20mis%20datos%3A" target="_blank" rel="noopener">Abrir WhatsApp</a>
+          <button class="btn btn-ghost" type="button" data-copy="tel">Copiar número</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="risk">
+    <div class="wrap">
+      <p><strong>Aviso de riesgo.</strong> Operar con CFD y productos apalancados conlleva un alto riesgo y puede provocar la pérdida de todo el capital depositado. Los rendimientos pasados no garantizan resultados futuros y el copytrading no asegura beneficios. Invierte solo dinero que puedas permitirte perder.</p>
+      <p>VT Markets es un bróker independiente; este sitio no pertenece a VT Markets. El bono y sus condiciones dependen de la promoción vigente del bróker.</p>
+    </div>
+  </div>
+</main>
+
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),t;
+  function show(msg){toast.textContent=msg;toast.hidden=false;clearTimeout(t);t=setTimeout(function(){toast.hidden=true},1800)}
+  function selectText(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var el=document.getElementById(b.dataset.copy),txt=el.textContent.trim();
+      try{
+        navigator.clipboard.writeText(txt).then(function(){show('Copiado')},function(){selectText(el);show('Seleccionado: mantén pulsado para copiar')});
+      }catch(e){selectText(el);show('Seleccionado: mantén pulsado para copiar')}
+    });
+  });
+  var lb=document.getElementById('lb'),li=document.getElementById('lbimg');
+  document.querySelectorAll('.phone img').forEach(function(i){
+    i.addEventListener('click',function(){li.src=i.src;li.alt=i.alt;lb.hidden=false});
+  });
+  lb.addEventListener('click',function(){lb.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
+})();
+</script>
+</body>
+</html>
