@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acceso Copytrading VT</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Guía paso a paso para abrir tu cuenta en VT Markets y activar el copytrading con nuestro bot.">
@@ -26,7 +26,7 @@
   color-scheme:light;
 }
 /* Bandas negras: cabecera, portada y cierre */
-.bar,.hero{--ink:#0b0b0d;--panel:#18181b;--panel-2:#1f1f23;--line:#2e2e33;--grey:#a2a2ab;--white:#f6f6f7;--red-soft:rgba(225,15,31,.14);color:var(--white)}
+.bar{--ink:#0b0b0d;--panel:#18181b;--panel-2:#1f1f23;--line:#2e2e33;--grey:#a2a2ab;--white:#f6f6f7;--red-soft:rgba(225,15,31,.14);color:var(--white)}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{overflow-x:hidden}
@@ -54,14 +54,14 @@ a{color:inherit}
 .btn-sm{padding:9px 14px;font-size:14px}
 
 /* Hero */
-.hero{position:relative;overflow:hidden;background:var(--ink);border-bottom:4px solid var(--red)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff,#f4f4f6);border-bottom:4px solid var(--red)}
 .hero::after{content:"";position:absolute;right:-12%;top:-40%;width:60%;aspect-ratio:1;background:radial-gradient(closest-side,rgba(225,15,31,.28),transparent);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;padding-block:64px 56px;display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:end}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:10px}
 .eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
 h1{font-family:var(--f-display);font-weight:900;font-stretch:80%;text-transform:uppercase;line-height:.92;font-size:clamp(44px,8vw,92px);margin:18px 0 20px;letter-spacing:-.01em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--red)}
-.lead{color:#c9c9cf;font-size:18px;max-width:52ch;margin:0 0 28px}
+.lead{color:#3a3a41;font-size:18px;max-width:52ch;margin:0 0 28px}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
 .ticket{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px;min-width:0}
 .ticket h3{margin:0 0 14px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);font-weight:500}
@@ -111,14 +111,14 @@ h2{font-family:var(--f-display);font-weight:900;font-stretch:85%;text-transform:
 .linkbox code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;font-family:var(--f-mono);font-size:13px;background:var(--panel);border:1px solid var(--line);padding:11px 12px;border-radius:4px;color:var(--white);user-select:all}
 
 /* Cierre */
-.close{background:var(--white);color:var(--ink)}
+.close{background:var(--panel);color:var(--white);border-top:1px solid var(--line)}
 .close .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
-.close h2{color:var(--ink)}
-.close .sub{color:#b9b9c0}
-.close .eyebrow{color:#ff3a48}
-.close .eyebrow::before{background:#ff3a48}
+.close h2{color:var(--white)}
+.close .sub{color:#4b4b52}
+.close .eyebrow{color:var(--red)}
+.close .eyebrow::before{background:var(--red)}
 .wa .tel{color:var(--white)}
-.wa{background:var(--ink);color:var(--white);border-radius:6px;padding:26px;display:grid;gap:14px}
+.wa{background:var(--ink);color:var(--white);border:1px solid var(--line);border-radius:6px;box-shadow:0 12px 30px -18px rgba(0,0,0,.25);padding:26px;display:grid;gap:14px}
 .wa .lbl{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .wa .tel{font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:30px;letter-spacing:.01em;user-select:all;font-variant-numeric:tabular-nums}
 .wa .btns{display:flex;flex-wrap:wrap;gap:10px}
@@ -255,8 +255,8 @@ h2{font-family:var(--f-display);font-weight:900;font-stretch:85%;text-transform:
               <h3>Haz tu depósito</h3>
               <p>Desde la sección <b>Fondos</b> deposita en tu nueva cuenta Standard STP.</p>
               <ul class="list">
-                <li>Mínimo: <b>&nbsp;200 $</b></li>
-                <li>Recomendado: <b>&nbsp;500 $ – 1.000 $</b>, para aprovechar al máximo el bono x2</li>
+                <li><span>Mínimo: <b>200 $</b></span></li>
+                <li><span>Recomendado: <b>500 $ – 1.000 $</b>, para aprovechar al máximo el bono x2</span></li>
               </ul>
               <p class="note"><span>Guarda el <b>correo de confirmación del depósito</b> que te envía VT Markets. Lo necesitarás en el último paso.</span></p>
             </div>
